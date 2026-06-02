@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Crave</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-utensils"></i> Crave
+        </div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="home.html#menu">Menu</a>
+            <a href="profile.html" class="active">Profile</a>
+            <a href="#" onclick="logout()" class="login-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="profile-info">
+                <h1 id="profileName">Loading...</h1>
+                <p><i class="fa-solid fa-envelope"></i> <span id="profileEmail">...</span></p>
+            </div>
+        </div>
+
+        <div class="order-history">
+            <h2>Your Order History</h2>
+            
+            <div class="order-item">
+                <div class="order-details">
+                    <h4>Order #CRV-8945</h4>
+                    <p>2x Chicken Biryani, 1x Paneer Tikka</p>
+                    <p><i class="fa-regular fa-calendar"></i> Oct 24, 2026 • Delivered</p>
+                </div>
+                <div class="order-price">₹850.00</div>
+            </div>
+            
+            <div class="order-item">
+                <div class="order-details">
+                    <h4>Order #CRV-7731</h4>
+                    <p>1x Deluxe Pizza Supreme, 2x Garlic Bread</p>
+                    <p><i class="fa-regular fa-calendar"></i> Oct 18, 2026 • Delivered</p>
+                </div>
+                <div class="order-price">₹650.00</div>
+            </div>
+
+            <div class="order-item">
+                <div class="order-details">
+                    <h4>Order #CRV-6120</h4>
+                    <p>3x Spicy Burger Special, 2x Coke</p>
+                    <p><i class="fa-regular fa-calendar"></i> Oct 05, 2026 • Delivered</p>
+                </div>
+                <div class="order-price">₹420.00</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userStr = localStorage.getItem('currentUser');
+            if (!userStr) {
+                window.location.href = 'index.html';
+                return;
+            }
+            const user = JSON.parse(userStr);
+            document.getElementById('profileName').innerText = user.name || 'User';
+            document.getElementById('profileEmail').innerText = user.email || 'No email';
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

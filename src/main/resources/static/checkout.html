@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Crave</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-utensils"></i> Crave
+        </div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="home.html#menu">Menu</a>
+            <a href="profile.html">Profile</a>
+            <a href="#" onclick="logout()" class="login-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <h1 style="margin-bottom: 2rem;">Checkout</h1>
+        <div class="checkout-grid">
+            <div class="checkout-left">
+                <div class="checkout-section">
+                    <h3>Delivery Address</h3>
+                    <div class="auth-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Street Address" required>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <div class="form-group" style="flex:1;">
+                                <input type="text" placeholder="City" required>
+                            </div>
+                            <div class="form-group" style="flex:1;">
+                                <input type="text" placeholder="PIN Code" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="pay-card" checked>
+                            <label for="pay-card"><i class="fa-regular fa-credit-card"></i> Credit / Debit Card</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="pay-upi">
+                            <label for="pay-upi"><i class="fa-solid fa-qrcode"></i> UPI (GPay, PhonePe, Paytm)</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="pay-cod">
+                            <label for="pay-cod"><i class="fa-solid fa-money-bill"></i> Cash on Delivery</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" id="confirmOrderBtn" style="font-size: 1.2rem; padding: 15px;">Confirm Order</button>
+            </div>
+
+            <div class="checkout-right">
+                <div class="checkout-section">
+                    <h3>Order Summary</h3>
+                    <div id="checkoutItems"></div>
+                    <div class="summary-total">
+                        <span>Total to Pay:</span>
+                        <span id="checkoutTotal">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userStr = localStorage.getItem('currentUser');
+            if (!userStr) {
+                window.location.href = 'index.html';
+                return;
+            }
+            const user = JSON.parse(userStr);
+            // Optionally pre-fill user name in checkout form
+            
+            const savedCart = localStorage.getItem('craveCart');
+            if (savedCart) {
+                const cart = JSON.parse(savedCart);
+                const itemsContainer = document.getElementById('checkoutItems');
+                let total = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    itemsContainer.innerHTML += `
+                        <div class="summary-item">
+                            <span>${item.quantity}x ${item.name}</span>
+                            <span>₹${itemTotal.toFixed(2)}</span>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('checkoutTotal').innerText = `₹${total.toFixed(2)}`;
+            } else {
+                window.location.href = 'index.html';
+            }
+
+            document.getElementById('confirmOrderBtn').addEventListener('click', () => {
+                // Clear cart
+                localStorage.removeItem('craveCart');
+                // Redirect to tracking
+                window.location.href = 'tracking.html';
+            });
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

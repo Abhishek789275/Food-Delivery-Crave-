@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crave - Premium Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-utensils"></i> Crave
+        </div>
+        <div class="nav-links">
+            <a href="home.html" class="active">Home</a>
+            <a href="home.html#menu">Menu</a>
+            <a href="profile.html">Profile</a>
+            <a href="#" onclick="logout()" class="login-btn">Logout</a>
+        </div>
+        <div class="cart-icon" id="cartIcon">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </nav>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be rendered here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0.00</span>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Savor the Flavor,<br><span>Delivered to You</span></h1>
+            <p>Discover 500+ exquisite dishes from the best chefs, straight to your door.</p>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="What are you craving today?">
+                <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="menu">
+        <section class="categories">
+            <h2>Categories</h2>
+            <div class="category-list" id="categoryList">
+                <button class="category-btn active" data-category="All">All</button>
+                <!-- Categories will be rendered here dynamically -->
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <div class="menu-header">
+                <h2 id="currentCategoryTitle">All Delicious Foods</h2>
+            </div>
+            <div id="loader" class="loader"></div>
+            <div class="food-grid" id="foodGrid">
+                <!-- Food items will be rendered here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fa-solid fa-utensils"></i> Crave</div>
+            <p>&copy; 2026 Crave Food Delivery. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
